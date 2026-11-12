@@ -78,7 +78,8 @@ When all development is complete, review proceeds along **two orthogonal axes** 
   - [ ] Every user story and acceptance criterion from `01-requirements.md` has a working implementation.
   - [ ] No unauthorized scope creep or extraneous changes beyond the requirement.
   - [ ] Business logic edge cases specified in requirements are handled.
-- The Engineering Manager verifies this axis directly against the diff and requirement criteria.
+- **A zero-context reviewer gives the first verdict on this axis, not you.** You partitioned the work, answered the developers' questions and know the plan, so you read the diff expecting what you planned. Spawn one fresh agent (not a fork) with `model: sonnet`, at the same time as the Axis 2 reviewers. Give it only `01-requirements.md` (plus the work item's acceptance criteria, if any) and the list of changed files. **Do not pass the solution plan, the developer reports or your notes:** the plan's reading of the requirement is exactly what this reviewer must not inherit.
+- It returns, for each acceptance criterion: met / not met / not verifiable, with `File:Line`; and every change that maps to no requirement.
 
 ### Axis 2: Technical Standards (Engineering Quality)
 - **Question:** Is the code built right according to BC/AL platform best practices?
@@ -102,6 +103,7 @@ For Axis 2:
 When all review outputs are collected:
 
 1. **Verify Axis 1 (Spec Compliance) first:**
+   - Check the zero-context verdicts against the diff. To overturn a "not met", cite the code that meets the criterion; the plan's intent does not count. Treat "not verifiable" as a finding: either the requirement or the code is unclear.
    - If any requirement from `01-requirements.md` is missing, incomplete, or incorrectly implemented, this is automatically **CRITICAL**.
    - **Rule:** A clean pass on Axis 2 (Technical Standards) can NEVER override a failure in Axis 1 (Spec Compliance). Code that follows every AL convention but implements the wrong thing is REJECTED.
 2. **Verify Evidence on Axis 2 (Technical Standards):**
@@ -133,7 +135,7 @@ Write `.dev/<task-slug>/03-code-review.md` with YOUR synthesis (not a copy-paste
 ## Review Process
 - Number of developers: N
 - Review iterations: N
-- Reviewers: Spec Compliance (Manager), Security, AL Expert, Performance, Test Coverage
+- Reviewers: Spec Compliance (zero-context reviewer, verified by Manager), Security, AL Expert, Performance, Test Coverage
 
 ## Dual-Axis Review Verdict
 

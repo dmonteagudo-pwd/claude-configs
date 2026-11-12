@@ -81,9 +81,22 @@ Structure:
 - Implementation Plan (object allocation with names/IDs, files to create/modify, implementation sequence, assumptions and risks)
 - Scope Statement (anything in this plan beyond the literal requirement, and why it is needed now — or "nothing")
 
+### Step 8.5: Zero-Context Challenge
+
+You wrote the plan after running the debate, so it carries that debate's assumptions and you read it as you meant it. Before presenting it, have it challenged by a reviewer that never saw the debate. Run this step for MEDIUM and COMPLEX tasks; skip it for SIMPLE.
+
+Spawn **one** fresh agent (not a fork) with `model: opus`. Give it only `01-requirements.md` (or the requirements as captured in Step 2), `02-solution-plan.md` and `.dev/project-context.md` if it exists. **Do not pass the architects' output, the debate or your reasoning** — a reviewer that inherits them inherits their blind spots. It may read the codebase and query symbols. Ask it for:
+
+1. **Challenge** — the weakest decision in the plan and a concrete alternative; a simpler BC-native approach, if one exists; requirements the plan leaves uncovered or covers only by assumption; failure modes the plan ignores (posting, upgrade, permissions, locking).
+2. **Readiness** — every standard object, field, event or procedure the plan cites exists (symbols, not memory); every new object has an ID and a requirement that consumes it; anything a developer would have to guess.
+
+Each finding names the plan section, its evidence (symbol, `File:Line`, rule or Microsoft Learn article) and a severity. A finding without evidence is opinion.
+
+Apply each evidence-backed finding to the plan or reject it with a one-line reason. One pass only: do not re-run the reviewer on the revised plan. Append a `Challenge Review` table to `02-solution-plan.md` (finding, decision, reason).
+
 ### Step 9: Present for Approval
 
-Present the solution summary to the user using AskUserQuestion with these options:
+Present the solution summary to the user, including every Challenge Review finding you rejected, using AskUserQuestion with these options:
 - **Approve** — Solution design is accepted, ready for implementation
 - **Refine** — Need to adjust specific aspects (ask what to change)
 - **Review Alternatives** — Want to see more detail on rejected approaches
