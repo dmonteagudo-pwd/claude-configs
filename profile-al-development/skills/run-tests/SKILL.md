@@ -6,6 +6,12 @@ disable-model-invocation: true
 
 # /run-tests — Execute AL Tests
 
+## Project route first
+
+If the active project or overlay plugin defines its own test route, use it instead of this skill:
+under `profile-bc-prodware`, `/pwe-run-tests` (AL CLI `al runtests`, targets from the
+`.code-workspace` launch configurations). Use `al-runner` and `bc-test` only when installed.
+
 ## Two Test Runners
 
 | Tool | When to use | BC required? | Speed |
