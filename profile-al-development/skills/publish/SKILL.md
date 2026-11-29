@@ -12,6 +12,12 @@ disable-model-invocation: true
 !bc-publish --help
 ```
 
+## Project route first
+
+If the active project or overlay plugin defines its own publish route, use it instead of this
+skill: under `profile-bc-prodware`, `/pwe-publish` (AL CLI `al publishapp`, targets from the
+`.code-workspace` launch configurations). Use `bc-publish` only when it is installed.
+
 ## Behavior
 
 1. Check prerequisites: `.app` file exists (if not, suggest the project's build route — `/al-compile` under `profile-bc-prodware`; see the `build-tools` skill), `.bcconfig.json` exists (suggest `bc-publish --init` if not)
