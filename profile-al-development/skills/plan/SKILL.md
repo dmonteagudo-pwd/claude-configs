@@ -102,6 +102,8 @@ Present the solution summary to the user, including every Challenge Review findi
 - **Review Alternatives** — Want to see more detail on rejected approaches
 - **Stop** — Park this for now
 
+Include **Decisions to record**: each disagreement from Step 6 that Step 7 settled, where the losing option was viable (the decision, the reason, the rejected option), plus any decision the user made during planning. Write "none" when the plan only follows existing patterns. After **Approve**, hand the proposals to the project's decision log: the overlay's command when one is installed (`/pwe-decision` under `profile-bc-prodware`, which asks once for all of them), otherwise append the ones the user accepts to `DECISIONS.md` at the root of the affected app (entry: ID, status and date, decision, reason, rejected alternatives, origin).
+
 ## Rules
 
 - **Assign DIFFERENT starting points** to prevent architects from converging on the same solution. The whole point is competitive design.

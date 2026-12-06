@@ -149,7 +149,7 @@ When your module is complete, provide a concise summary:
 - Errors seen in other modules' files (not touched): <list if any>
 
 ### Context Updates
-- <patterns, decisions or conventions future tasks need; none if nothing new>
+- <patterns, decisions or conventions future tasks need; for a decision, give the rejected alternative and the reason; none if nothing new>
 
 ### Notes
 - <any decisions made, deviations from plan, or issues encountered>
