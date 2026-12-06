@@ -172,7 +172,40 @@ Write `.dev/<task-slug>/03-code-review.md` with YOUR synthesis (not a copy-paste
 - If compilation fails, assign fixes to the appropriate developer and re-verify.
 - Do not present to the user until compilation is clean.
 
-## Step 10: Present to User
+## Step 10: Retrospective
+
+Record what this run teaches the next one. You do this yourself, with no extra agent, from what you already hold: the reviewer outputs, your dispositions, the developer reports and the iteration counts. It takes one file and one command.
+
+1. **Append `## Retrospective` to `03-code-review.md`:** at most five lines. What cost an extra iteration, which context a developer lacked, which finding a rule should have prevented. Write "Nothing to record" when that is the truth.
+2. **Write `.dev/<task-slug>/06-retrospective.json`** with the Write tool:
+   ```json
+   {
+     "task": "<task-slug>",
+     "entries": [
+       { "kind": "finding", "axis": 2, "reviewer": "performance", "severity": "HIGH",
+         "topic": "setloadfields-missing", "cite": "al-data-access.md#setloadfields",
+         "disposition": "fixed", "note": "Read-only loop over a large table without SetLoadFields" },
+       { "kind": "process", "signal": "context_gap", "topic": "dimension-set-pattern",
+         "value": "two developers asked how dimensions are propagated", "note": "" }
+     ]
+   }
+   ```
+   - **One `finding` per distinct pattern**, not per occurrence: five objects missing `SetLoadFields` are one entry. Include every CRITICAL and HIGH finding of either axis, and MINOR only when you deferred it or left it for the user.
+   - **Discarded findings count too:** a finding you rejected for lack of evidence is recorded with `"disposition": "discarded"`; it is how noisy reviewer prompts get fixed.
+   - Fields: `axis` 1 (spec, `reviewer: "spec"`) or 2; `reviewer` one of `spec`, `security`, `al-expert`, `performance`, `test-coverage`; `severity` `CRITICAL`/`HIGH`/`MINOR`; `disposition` one of `fixed`, `deferred`, `rejected`, `discarded`, `user-decision`; `topic` a stable kebab-case name for the pattern, the same across tasks. Before naming one, list the topics already recorded with `node "${CLAUDE_SKILL_DIR}/scripts/learnings-append.js" --topics` and reuse the one that fits: recurrence is only detected when the topic matches.
+   - `cite` names where the rule lives, never where the defect was: the active rule file and section (`al-data-access.md#setloadfields`, or the overlay's file when one is installed), analyzer code (`AA0139`), a Microsoft Learn URL, or `no-rule` when nothing covers it.
+   - **`process` entries only when abnormal:** `review_iterations` or `integration_compile_rounds` of 2 or more (`value`: the count), each `context_gap` (a question a developer had to ask that `project-context.md` or the rules should have answered), each `plan_deviation`.
+   - **Generic text only.** The log is machine-wide and shared across customer workspaces: no code, file names, `File:Line`, paths, customer or person names, e-mail addresses. Describe the pattern, not the instance. The script rejects entries that break this and says which field to rewrite.
+   - An empty `entries` array is valid: write it when the run had nothing to learn.
+3. **Append to the learnings log:**
+   ```bash
+   node "${CLAUDE_SKILL_DIR}/scripts/learnings-append.js" ".dev/<task-slug>/06-retrospective.json"
+   ```
+   If it rejects entries, fix the fields it names and run it again. Re-running after a later iteration is safe: entries already recorded for this task are skipped.
+
+The log is read by the project overlay's learnings command (`/pwe-learnings` under `profile-bc-prodware`), which turns the patterns that recur across tasks into rule, prompt or template changes. Without an overlay the log still accumulates; nothing else reads it.
+
+## Step 11: Present to User
 
 Use **AskUserQuestion** to present the results:
 
