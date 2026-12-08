@@ -57,8 +57,8 @@ Classify every user request by complexity, then invoke the matching skill:
 - `/document` — Technical documentation generation
 
 ### Build Skills (invoke with /)
-- `/publish` — Deploy .app to BC server (needs the `bc-publish` CLI)
-- `/run-tests` — Execute AL test codeunits (needs `al-runner`, or `bc-test` for integration)
+- `/publish` — Deploy .app to BC server (needs the `bc-publish` CLI; the project's own route wins when one exists)
+- `/run-tests` — Execute AL test codeunits (needs `al-runner`, or `bc-test` for integration; same rule)
 
 There is **no `/compile` skill**. The build route is a project fact, not a plugin one: with
 `profile-bc-prodware` it is `/al-compile`, otherwise it is whatever the project's `CLAUDE.md` or

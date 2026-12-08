@@ -170,7 +170,7 @@ Write `.dev/<task-slug>/03-code-review.md` with YOUR synthesis (not a copy-paste
 
 ## Step 9: Compilation Check
 
-- Compile through the project's build route (`build-tools` skill; `/al-compile` under `profile-bc-prodware`).
+- Compile through the project's build route (`build-tools` skill; under `profile-bc-prodware`, `/al-compile <extension> --report-only`, which reports errors without fixing them).
 - If compilation fails, assign fixes to the appropriate developer and re-verify.
 - Do not present to the user until compilation is clean.
 

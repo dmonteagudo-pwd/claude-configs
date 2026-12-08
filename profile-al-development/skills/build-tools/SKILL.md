@@ -42,7 +42,7 @@ Do not mix two of these in one session: they disagree about where the `.app` is 
 
 **Full integration cycle (BC required):**
 ```
-<compile route> → /publish → /run-tests (bc-test)
+<compile route> → <publish route> → <test route>   (/publish + /run-tests with bc-test, or the project's own routes)
 ```
 
 ## Tool summary
@@ -54,7 +54,7 @@ Do not mix two of these in one session: they disagree about where the `.app` is 
 | `bc-publish` | Deploy `.app` to a BC server | `/publish` | Yes |
 | `bc-test` | Run full integration tests via the BC OData API | `/run-tests` | Yes |
 
-`/verify-tests` uses `al-mutate` when it is installed and falls back to manual mutations when it is not.
+`/verify-tests` uses `al-mutate` when it is installed and manual mutations otherwise; both need `al-runner`. Without it no mutation runs and the verdict is `STATIC REVIEW ONLY`.
 
 ## Config
 

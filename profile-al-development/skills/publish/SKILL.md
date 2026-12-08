@@ -6,17 +6,11 @@ disable-model-invocation: true
 
 # /publish — Deploy to BC Server
 
-## Tool Reference
-
-```
-!bc-publish --help
-```
-
 ## Project route first
 
 If the active project or overlay plugin defines its own publish route, use it instead of this
 skill: under `profile-bc-prodware`, `/pwe-publish` (AL CLI `al publishapp`, targets from the
-`.code-workspace` launch configurations). Use `bc-publish` only when it is installed.
+`.code-workspace` launch configurations). Use `bc-publish` only when it is installed; `bc-publish --help` lists its options.
 
 ## Behavior
 
