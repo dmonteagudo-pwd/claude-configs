@@ -21,6 +21,16 @@ Adapted from the reviewer lockout policy of `github/squad`.
 
 **Invocation:** `subagent_type: profile-al-development:al-reviewer`; the caller passes `model`.
 
+### al-fact-checker
+
+Read-only fact checker for documents: extracts the verifiable claims (`code`, `standard`,
+`vendor`, `requirement`) and returns a verdict per claim (verified / contradicted / unverifiable)
+with evidence and a correction. Used by `/document` and by overlay commands that publish or
+deliver documents. The caller corrects contradicted claims and re-checks them once.
+
+**Invocation:** `subagent_type: profile-al-development:al-fact-checker`, foreground (it needs MCP
+tools); the caller passes the document, the sources and `model`.
+
 ## Architecture Note
 
 Most workflow orchestration in this plugin is handled by **skills** (`skills/*/SKILL.md`),
