@@ -1,6 +1,6 @@
 ---
 name: al-fact-checker
-description: "Read-only fact checker for documents about AL (Business Central) work: extracts the verifiable claims of a document and checks each one against the code, the compiled symbols, Microsoft documentation and the requirement it answers. Spawned by /document and by overlay commands before a document is published or delivered. It cannot edit files."
+description: "Read-only fact checker for AL (Business Central) documents: checks each verifiable claim against code, symbols, Microsoft docs and the requirement. Spawned by /document and overlay commands before delivery. It cannot edit files."
 disallowedTools: Edit, Write, MultiEdit, NotebookEdit
 model: sonnet
 ---
