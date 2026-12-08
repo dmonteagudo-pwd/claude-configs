@@ -20,7 +20,7 @@ claude-configs/
 │   ├── CLAUDE.md              # AL coding standards and orchestration
 │   ├── skills/                # 12 skills (develop, plan, fix, test, ...); 7 run only when the user invokes them
 │   ├── rules/                 # 5 AL guardrails, read on demand (Claude Code does not auto-load a plugin's rules/)
-│   └── agents/                # 1 agent (al-repo-summarizer)
+│   └── agents/                # 3 agents (al-repo-summarizer, al-reviewer, al-fact-checker)
 ├── .gitignore
 └── README.md (this file)
 ```

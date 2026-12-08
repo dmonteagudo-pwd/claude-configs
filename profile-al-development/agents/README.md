@@ -31,6 +31,14 @@ deliver documents. The caller corrects contradicted claims and re-checks them on
 **Invocation:** `subagent_type: profile-al-development:al-fact-checker`, foreground (it needs MCP
 tools); the caller passes the document, the sources and `model`.
 
+## Read-only agents and the shell
+
+`al-reviewer` and `al-fact-checker` remove the edit tools with `disallowedTools` (`Edit`, `Write`,
+`MultiEdit`, `NotebookEdit`) but keep `Bash` and `PowerShell`, because reviews and fact checks run
+read-only commands (`git log`, `git blame`, analyzers). A shell can still write files, so on the
+shell side the read-only guarantee rests on the agent prompt alone. Do not rely on these agents
+as a sandbox.
+
 ## Architecture Note
 
 Most workflow orchestration in this plugin is handled by **skills** (`skills/*/SKILL.md`),

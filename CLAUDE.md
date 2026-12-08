@@ -10,7 +10,7 @@ claude-configs/
 ├── profile-al-development/        # AL/Business Central development plugin
 │   ├── .claude-plugin/plugin.json
 │   ├── CLAUDE.md                  # Orchestration manager
-│   ├── agents/                    # 1 agent (al-repo-summarizer, model: sonnet)
+│   ├── agents/                    # 3 agents (al-repo-summarizer, al-reviewer, al-fact-checker; model: sonnet)
 │   ├── skills/                    # 12 skills (develop, plan, fix, test, ...)
 │   └── rules/                     # 5 AL guardrails
 ├── project-settings-template.json

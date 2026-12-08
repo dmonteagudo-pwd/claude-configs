@@ -79,9 +79,11 @@ Each skill writes its artifacts under `.dev/<task-slug>/`.
 - `build-tools` - Names the build, publish and test tools; the build route comes from the project or overlay
 - `review-checklists` - Checklists for plans, code and tests
 
-### Agent
+### Agents
 
 - `al-repo-summarizer` - Repository overview for onboarding
+- `al-reviewer` - Read-only reviewer spawned by `/plan` and `/develop`
+- `al-fact-checker` - Read-only fact checker spawned by `/document`
 
 ## TDD Mode
 
@@ -108,7 +110,9 @@ profile-al-development/
 ├── .claude-plugin/
 │   └── plugin.json           # Plugin metadata
 ├── agents/
-│   └── al-repo-summarizer.md # model: sonnet
+│   ├── al-fact-checker.md    # model: sonnet, read-only
+│   ├── al-repo-summarizer.md # model: sonnet
+│   └── al-reviewer.md        # model: sonnet, read-only
 ├── hooks/README.md           # no hooks shipped
 ├── rules/                    # 5 AL guardrails, read on demand (not auto-loaded)
 ├── skills/                   # 12 skills (/plan, /develop, /fix, /test, /document, ...)
