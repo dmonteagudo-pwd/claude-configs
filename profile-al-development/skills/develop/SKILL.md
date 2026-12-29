@@ -48,7 +48,7 @@ For each developer agent:
 4. Provide the path to the solution plan: `.dev/<task-slug>/02-solution-plan.md`
 5. Provide the path to project context: `.dev/project-context.md`
 6. Reference coding standards from this plugin's `rules/` directory (or project overlay `profile-bc-prodware/rules/pwe-coding-guidelines.md` plus the `pwe-coding-*` topic files its index names for the task).
-7. Pass the developer model explicitly: `opus` in Claude Code; `gpt-6.2-sol` in Copilot CLI. In Copilot, report an unavailable model instead of falling back to Opus.
+7. In Claude Code, pass `model: opus` for developers. In Copilot CLI, omit `model` on all delegations in this skill so `/subagents` preferences or session inheritance apply. Do not select or switch the session model.
 8. With two or more developers: list the files each other module owns, and give each developer its own output folder for the build route (e.g. `.alBuilds/<module>`), so parallel compilations never write the same `.app`.
 **Spawn all developer agents simultaneously** — do not wait for one to finish before starting another.
 
@@ -79,7 +79,7 @@ When all development is complete, review proceeds along **two orthogonal axes** 
   - [ ] Every user story and acceptance criterion from `01-requirements.md` has a working implementation.
   - [ ] No unauthorized scope creep or extraneous changes beyond the requirement.
   - [ ] Business logic edge cases specified in requirements are handled.
-- **A zero-context reviewer gives the first verdict on this axis, not you.** You partitioned the work, answered the developers' questions and know the plan, so you read the diff expecting what you planned. Spawn one fresh `al-reviewer` agent (`subagent_type: profile-al-development:al-reviewer`, not a fork) with `model: sonnet`, at the same time as the Axis 2 reviewers. Give it only `01-requirements.md` (plus the work item's acceptance criteria, if any) and the list of changed files. **Do not pass the solution plan, the developer reports or your notes:** the plan's reading of the requirement is exactly what this reviewer must not inherit.
+- **A zero-context reviewer gives the first verdict on this axis, not you.** You partitioned the work, answered the developers' questions and know the plan, so you read the diff expecting what you planned. Spawn one fresh `al-reviewer` agent (`subagent_type: profile-al-development:al-reviewer`, not a fork), at the same time as the Axis 2 reviewers. Give it only `01-requirements.md` (plus the work item's acceptance criteria, if any) and the list of changed files. **Do not pass the solution plan, the developer reports or your notes:** the plan's reading of the requirement is exactly what this reviewer must not inherit.
 - It returns, for each acceptance criterion: met / not met / not verifiable, with `File:Line`; and every change that maps to no requirement.
 
 ### Axis 2: Technical Standards (Engineering Quality)
@@ -95,7 +95,7 @@ For Axis 2:
 1. Read the reviewer prompts from `reviewer-prompts.md` in this skill directory.
 2. Collect the list of ALL AL files created by all developers.
 3. Each reviewer gets **Rules for All Reviewers** and their specific section from `reviewer-prompts.md`, the file list, and the solution plan for context.
-4. Use model: **sonnet** for all reviewers.
+4. In Claude Code, pass `model: sonnet` for all reviewers on both axes. In Copilot CLI, omit `model`.
 5. Spawn every reviewer, on both axes, as `subagent_type: profile-al-development:al-reviewer`. That agent has no edit tools: a reviewer never changes the code it reviews, and its findings go back to the developer agents (Step 7). If that agent type is not available, use a general-purpose agent and add to its prompt: "Do not edit or create files; report every change as a finding."
 
 **Spawn all 4 technical reviewers simultaneously.**

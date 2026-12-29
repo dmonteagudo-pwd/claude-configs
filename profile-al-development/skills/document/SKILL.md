@@ -23,7 +23,7 @@ If no task slug is apparent, ask the user which feature to document.
 
 ### Step 2: Spawn Docs-Writer Agent
 
-Spawn a docs-writer subagent with `model: sonnet` (documentation does not need the AL authoring model; do not inherit the session model) and the full prompt from `docs-writer-prompt.md` in this skill folder. Pass all gathered context as the briefing.
+Spawn a docs-writer subagent with the full prompt from `docs-writer-prompt.md` in this skill folder. Pass all gathered context as the briefing. In Claude Code, pass `model: sonnet` for both documentation and fact-checking. In Copilot CLI, omit `model` on both calls so `/subagents` preferences or session inheritance apply.
 
 ### Step 3: Review Documentation
 
@@ -39,7 +39,7 @@ If gaps are found, send the agent back with specific feedback.
 
 You and the docs-writer both know what the feature was meant to do, so you read the document as intended. Have its facts checked by an agent that did not write it.
 
-1. Spawn one fresh `al-fact-checker` agent (`subagent_type: profile-al-development:al-fact-checker`, not a fork, foreground) with `model: sonnet`. Give it the path of every generated document, the module and source folders it documents, the package cache path for symbols, and `01-requirements.md` (or the work item ID) as the requirement source. Do not pass the solution plan or the docs-writer's notes.
+1. Spawn one fresh `al-fact-checker` agent (`subagent_type: profile-al-development:al-fact-checker`, not a fork, foreground), using the client-specific model routing above. Give it the path of every generated document, the module and source folders it documents, the package cache path for symbols, and `01-requirements.md` (or the work item ID) as the requirement source. Do not pass the solution plan or the docs-writer's notes.
 2. **Contradicted** claims: correct or remove each one in the document. Resume the docs-writer for this when it is still available; otherwise edit the Markdown yourself. Then spawn the fact checker once more on the corrected claims only. A claim still contradicted after that second pass goes to the user with AskUserQuestion (keep with a note / remove / I'll fix it), quoting the claim and the evidence.
 3. **Unverifiable** claims do not block. List them in Step 5.
 

@@ -19,7 +19,8 @@ specialist reviewers). Its edit tools are removed (`disallowedTools`), so a revi
 the work it reviews; findings go back to the lead. The review prompt comes from the calling skill.
 Adapted from the reviewer lockout policy of `github/squad`.
 
-**Invocation:** `subagent_type: profile-al-development:al-reviewer`; the caller passes `model`.
+**Invocation:** `subagent_type: profile-al-development:al-reviewer`; only Claude Code callers
+pass `model`.
 
 ### al-fact-checker
 
@@ -29,7 +30,15 @@ with evidence and a correction. Used by `/document` and by overlay commands that
 deliver documents. The caller corrects contradicted claims and re-checks them once.
 
 **Invocation:** `subagent_type: profile-al-development:al-fact-checker`, foreground (it needs MCP
-tools); the caller passes the document, the sources and `model`.
+tools); the caller passes the document and the sources, plus `model` only in Claude Code.
+
+## Copilot packaging
+
+Edit agent definitions here. The pre-commit hook generates the root `plugin.json` and
+`copilot-agents/` from the Claude manifest and these files, dropping `model` from the Copilot
+agent frontmatter. Copilot loads the root manifest; Claude Code keeps its `.claude-plugin`
+manifest and its model assignments. To regenerate before a local test, run
+`node tools/sync-copilot-plugin.mjs`; use `--check` to verify the generated files.
 
 ## Read-only agents and the shell
 

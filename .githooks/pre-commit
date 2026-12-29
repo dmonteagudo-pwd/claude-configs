@@ -6,6 +6,9 @@ if [ -f "tools/ensure-plugin-version.mjs" ]; then
   node tools/ensure-plugin-version.mjs
 fi
 
+echo "[pre-commit] Syncing the Copilot plugin manifest and agents..."
+node tools/sync-copilot-plugin.mjs --staged
+
 echo "[pre-commit] Verifying JSON syntax..."
 for file in $(git diff --cached --name-only 2>/dev/null | grep -E '\.(json|mcp\.json)$' || true); do
   if [ -f "$file" ]; then

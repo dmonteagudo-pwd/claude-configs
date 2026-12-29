@@ -36,7 +36,7 @@ Follow the proportional planning guidelines in `proportional-planning.md` from t
 
 ### Step 5: Spawn Solution Architect Agents IN PARALLEL
 
-Use the client's subagent launcher to spawn 2-3 agents simultaneously. Pass `model: opus` in Claude Code or `model: gpt-6.2-sol` in Copilot CLI. Use the same model for the challenge review below. In Copilot, report an unavailable model instead of falling back to Opus. Each agent gets:
+Use the client's subagent launcher to spawn 2-3 agents simultaneously. In Claude Code, pass `model: opus` for the architects and the challenge reviewer. In Copilot CLI, plan with the active session model and omit `model` on all delegations so `/subagents` preferences or session inheritance apply. Each agent gets:
 - The full prompt from `solution-architect-prompt.md` in this skill's directory
 - The requirements (from file or user input)
 - The project context (if available)
@@ -85,7 +85,7 @@ Structure:
 
 You wrote the plan after running the debate, so it carries that debate's assumptions and you read it as you meant it. Before presenting it, have it challenged by a reviewer that never saw the debate. Run this step for MEDIUM and COMPLEX tasks; skip it for SIMPLE.
 
-Spawn **one** fresh `al-reviewer` agent (`subagent_type: profile-al-development:al-reviewer`, not a fork; it has no edit tools, so the plan stays yours to change) with the model used for the architects. Give it only `01-requirements.md` (or the requirements as captured in Step 2), `02-solution-plan.md` and `.dev/project-context.md` if it exists. **Do not pass the architects' output, the debate or your reasoning** — a reviewer that inherits them inherits their blind spots. It may read the codebase and query symbols. Ask it for:
+Spawn **one** fresh `al-reviewer` agent (`subagent_type: profile-al-development:al-reviewer`, not a fork; it has no edit tools, so the plan stays yours to change), using the client-specific model routing above. Give it only `01-requirements.md` (or the requirements as captured in Step 2), `02-solution-plan.md` and `.dev/project-context.md` if it exists. **Do not pass the architects' output, the debate or your reasoning** — a reviewer that inherits them inherits their blind spots. It may read the codebase and query symbols. Ask it for:
 
 1. **Challenge** — the weakest decision in the plan and a concrete alternative; a simpler BC-native approach, if one exists; requirements the plan leaves uncovered or covers only by assumption; failure modes the plan ignores (posting, upgrade, permissions, locking).
 2. **Readiness** — every standard object, field, event or procedure the plan cites exists (symbols, not memory); every new object has an ID and a requirement that consumes it; anything a developer would have to guess.

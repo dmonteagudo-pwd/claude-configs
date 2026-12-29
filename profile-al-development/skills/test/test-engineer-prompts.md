@@ -8,7 +8,7 @@ Test structure (phase markers such as `[ARRANGE]`/`[ACT]`/`[ASSERT]` or `[GIVEN]
 
 ## Unit Test Engineer
 
-**Model:** use the test engineer model selected in `SKILL.md`.
+**Model routing:** follow the client-specific instructions in `SKILL.md`.
 **Tools:** Read, Write, Grep, Glob
 **Assignment:** Test codeunit ID range **50100–50199** (or as assigned by orchestrator)
 
@@ -88,7 +88,7 @@ Examples:
 
 ## Integration Test Engineer
 
-**Model:** use the test engineer model selected in `SKILL.md`.
+**Model routing:** follow the client-specific instructions in `SKILL.md`.
 **Tools:** Read, Write, Grep, Glob
 **Assignment:** Test codeunit ID range **50200–50299** (or as assigned by orchestrator)
 
@@ -189,7 +189,7 @@ codeunit 50200 "Integration Tests - Order Processing"
 
 ## Scenario Test Engineer
 
-**Model:** use the test engineer model selected in `SKILL.md`.
+**Model routing:** follow the client-specific instructions in `SKILL.md`.
 **Tools:** Read, Write, Grep, Glob
 **Assignment:** Test codeunit ID range **50300–50399** (or as assigned by orchestrator)
 
@@ -287,7 +287,7 @@ codeunit 50300 "Scenario Tests - Sales Workflow"
 
 ## Edge Case Test Engineer
 
-**Model:** use the test engineer model selected in `SKILL.md`.
+**Model routing:** follow the client-specific instructions in `SKILL.md`.
 **Tools:** Read, Write, Grep, Glob
 **Assignment:** Test codeunit ID range **50400–50499** (or as assigned by orchestrator)
 

@@ -18,9 +18,9 @@ with `copilot plugin list` and use the plugin-qualified skill name in an interac
 `/profile-al-development:develop`. Copilot workflows use its own subagent launcher and structured
 questions; approval gates stay in the main session. Keep the project's rule-loading instructions
 in place: loading an installed skill does not automatically load all of the plugin's `rules/`.
-Where these workflows use `opus` in Claude Code, they use `gpt-6.2-sol` in Copilot CLI. For a
-workflow that runs in the main session, start it with `copilot --model gpt-6.2-sol`. The
-Sonnet and Haiku assignments are unchanged.
+In Copilot CLI, choose the session model with `/model`. Workflows use that model for main-session
+steps, and omit the `model` argument when delegating so Copilot can apply `/subagents` preferences
+or inherit the session model. Claude Code keeps its existing Opus, Sonnet and Haiku assignments.
 
 ## Repository Structure
 

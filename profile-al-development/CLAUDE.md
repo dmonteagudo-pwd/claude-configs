@@ -52,7 +52,7 @@ Classify every user request by complexity, then invoke the matching skill:
 - `/interview` — Deep requirements gathering
 - `/plan` — Competitive solution design (2-3 architects debate)
 - `/develop` — Parallel implementation + 4-specialist review
-- `/fix` — Quick fix (3 tiers, Opus in Claude Code or GPT-6.2 Sol in Copilot CLI; Tier 1 stays in the main session when it uses the required model)
+- `/fix` — Quick fix (3 tiers; Opus in Claude Code, session model and `/subagents` preferences in Copilot CLI)
 - `/test` — Parallel test development (1-4 engineers, scaled to the code)
 - `/document` — Technical documentation generation
 
