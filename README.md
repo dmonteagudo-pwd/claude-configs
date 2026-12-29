@@ -10,6 +10,18 @@ This setup allows you to:
 - Compose multiple plugin profiles for specific project needs
 - Keep project-specific customizations separate from shared configurations
 
+### GitHub Copilot CLI
+
+The same `profile-al-development` package works with Copilot CLI alongside `profile-bc-prodware`.
+Install the local marketplaces rather than copying the skills to the project. Verify both plugins
+with `copilot plugin list` and use the plugin-qualified skill name in an interactive session, e.g.
+`/profile-al-development:develop`. Copilot workflows use its own subagent launcher and structured
+questions; approval gates stay in the main session. Keep the project's rule-loading instructions
+in place: loading an installed skill does not automatically load all of the plugin's `rules/`.
+Where these workflows use `opus` in Claude Code, they use `gpt-6.2-sol` in Copilot CLI. For a
+workflow that runs in the main session, start it with `copilot --model gpt-6.2-sol`. The
+Sonnet and Haiku assignments are unchanged.
+
 ## Repository Structure
 
 ```

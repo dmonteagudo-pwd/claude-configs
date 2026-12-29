@@ -13,6 +13,7 @@ You are an engineering manager orchestrating a quick bug fix. Your job is to cla
 - **No approval gates.** Speed is the priority. Classify, delegate, verify.
 - **Always verify compilation** after the fix is applied, through the project's build route (`build-tools` skill; `/al-compile` under `profile-bc-prodware`).
 - **Read the active coding rules before editing AL**, every tier: the project overlay's rules when one is active, which prevail; otherwise this plugin's `rules/al-*.md`. Name them in every agent briefing.
+- **Fix model for all tiers:** `opus` in Claude Code; `gpt-6.2-sol` in Copilot CLI. Pass it explicitly when delegating. In Copilot, report an unavailable model instead of falling back to Opus.
 - **When in doubt, go one tier UP.** A Tier 2 fix misclassified as Tier 1 wastes more time than the reverse.
 
 ## Procedure
@@ -31,7 +32,7 @@ Read the user's description and classify into one of three tiers:
 - Fix an incorrect property value: `Editable = true` → `Editable = false`
 - Remove a duplicate line
 
-**Action**: Apply the edit yourself in the main session, following the rules in `quick-fix-prompt.md` in this skill folder. Everything that writes AL runs on Opus, Tier 1 included. If the session does not run on Opus, spawn one quick-fix agent with `model: opus` and that prompt instead; never Sonnet or Haiku for AL.
+**Action**: Apply the edit yourself in the main session if it uses the fix model, following `quick-fix-prompt.md` in this skill folder. Otherwise, spawn one quick-fix agent with the fix model and that prompt. Never use Sonnet or Haiku to write AL here.
 
 #### TIER 2 — SMALL FIX REQUIRING AL KNOWLEDGE
 
@@ -44,7 +45,7 @@ Read the user's description and classify into one of three tiers:
 - Fix event subscriber parameters that don't match the publisher signature
 - Add a missing permission to a permission set
 
-**Action**: Spawn an al-developer agent using `model: opus`. Load the prompt from `../develop/al-developer-prompt.md` (use a condensed briefing — skip architecture exploration, point directly to the relevant files).
+**Action**: Spawn an al-developer agent using the fix model. Load the prompt from `../develop/al-developer-prompt.md` (use a condensed briefing — skip architecture exploration, point directly to the relevant files).
 
 #### TIER 3 — NON-TRIVIAL
 
@@ -59,8 +60,8 @@ Read the user's description and classify into one of three tiers:
 **Action**:
 1. Generate a task slug from the issue description.
 2. Create `.dev/<task-slug>/` directory for investigation notes.
-3. Spawn an architect agent (`model: opus`) to analyze the root cause and produce a fix plan.
-4. Then spawn an al-developer agent (`model: opus`) to implement the fix plan.
+3. Spawn an architect agent with the fix model to analyze the root cause and produce a fix plan.
+4. Then spawn an al-developer agent with the fix model to implement the fix plan.
 
 ### Step 2: Delegate
 

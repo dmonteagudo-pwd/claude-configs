@@ -43,7 +43,7 @@ Create a concrete list of specific test scenarios for each category. Be explicit
 
 ### Team size
 
-Scale the team to the code under test. Every engineer stays on `model: opus`.
+Scale the team to the code under test. Pass the test engineer model explicitly: `opus` in Claude Code or `gpt-6.2-sol` in Copilot CLI. In Copilot, report an unavailable model instead of falling back to Opus.
 
 | Implemented AL objects | Engineers | Split |
 |------|------|------|
@@ -76,7 +76,7 @@ Use the **Agent tool** to spawn all engineers from the team-size table simultane
 5. The project's `app.json` context (name, ID range, dependencies)
 6. The coding and test standards: this plugin's `rules/` directory, or the project overlay's rules when one is active (`profile-bc-prodware/rules/pwe-coding-guidelines.md` plus `pwe-testing-bdd.md`), which prevail
 
-**Model: opus** for every agent. Test code is AL, and everything that writes AL runs on Opus.
+Use the test engineer model selected above for every agent that writes AL tests.
 
 Each agent prompt must include:
 - The test scenarios assigned to them (specific, not vague)
@@ -137,7 +137,7 @@ For each failing test:
 
 ## Step 8.5: Run Test Adversary (MANDATORY)
 
-Once all tests pass — or, with no test runner, once the suite compiles (Step 7) — invoke `/verify-tests`. Tell it which of the two applies. It runs automatically in a forked sub-agent with clean context (`context: fork`) — no manual agent spawning needed.
+Once all tests pass — or, with no test runner, once the suite compiles (Step 7) — run `verify-tests`. Tell it which of the two applies. In Claude Code, invoke `/verify-tests` to use its clean fork. In Copilot CLI, explicitly delegate `verify-tests` to one fresh subagent with `model: gpt-6.2-sol`, passing the skill source and its declared inputs, not the test engineers' discussion. Do not perform the adversarial review inline.
 
 Pass as arguments:
 - Path to all production AL files
