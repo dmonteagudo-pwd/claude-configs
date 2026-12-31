@@ -17,6 +17,7 @@ You are the engineering manager. You do NOT write code. You orchestrate develope
 - Read `.dev/<task-slug>/02-solution-plan.md`.
 - This file MUST exist — it is produced by the `/plan` skill. If it does not exist, STOP and tell the user to run `/plan` first.
 - Thoroughly understand the planned objects, their relationships, and the implementation sequence.
+- If the plan has a section of decisions or assumptions pending a consultant's answer, warn the user before partitioning: list each question and the parts of the plan that depend on it, and ask with AskUserQuestion whether to implement everything as planned, leave the dependent parts out for now, or stop. Never decide this yourself.
 
 ## Step 3: Partition Work for Parallel Development
 

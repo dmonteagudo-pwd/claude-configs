@@ -104,6 +104,8 @@ Present the solution summary to the user, including every Challenge Review findi
 
 Include **Decisions to record**: each disagreement from Step 6 that Step 7 settled, where the losing option was viable (the decision, the reason, the rejected option), plus any decision the user made during planning. Write "none" when the plan only follows existing patterns. After **Approve**, hand the proposals to the project's decision log: the overlay's command when one is installed (`/pwe-decision` under `profile-bc-prodware`, which asks once for all of them), otherwise append the ones the user accepts to `DECISIONS.md` at the root of the affected app (entry: ID, status and date, decision, reason, rejected alternatives, origin).
 
+Include **Assumptions to confirm**: each assumption in the requirements or the plan that nobody has confirmed, that changes what the user sees, does or gets, and that would force code changes if it were wrong. Leave out technical assumptions and reasonable defaults that are cheap to change. Write "none" when there are none. After **Approve**, hand them over together with the decisions, also when there is no decision to record: to the overlay's command when one is installed, otherwise list the ones the user wants to confirm in a section of the plan for points pending a consultant's answer, which `/develop` checks.
+
 ## Rules
 
 - **Assign DIFFERENT starting points** to prevent architects from converging on the same solution. The whole point is competitive design.
